@@ -1,0 +1,17 @@
+# Core Data & NLP
+pandas>=2.0.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+
+# Document Upload & Export (PDF, DOCX, TXT)
+pypdf>=4.0.0
+python-docx>=1.1.0
+fpdf2>=2.7.0
+
+# Web UI & Jupyter Notebook
+streamlit>=1.35.0
+ipykernel>=6.29.0
+nbformat>=5.10.0
+nbclient>=0.10.0
+requests>=2.31.0
