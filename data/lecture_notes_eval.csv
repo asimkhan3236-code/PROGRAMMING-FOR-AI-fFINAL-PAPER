@@ -1,0 +1,48 @@
+doc_id,topic,source_text,human_reference_summary
+LEC-01,Supervised Learning Fundamentals,"Machine Learning Fundamentals - Supervised Learning Notes
+
+Supervised learning trains predictive models using labeled input-output pairs.
+In classification tasks, the algorithm predicts discrete categories such as spam detection or medical diagnosis.
+In regression tasks, the model predicts continuous numerical values such as housing prices or temperature forecasts.
+Common supervised algorithms include linear regression, logistic regression, decision trees, random forests, and support vector machines.
+To prevent overfitting, practitioners split data into training, validation, and test sets and apply cross-validation.
+Model performance is evaluated using metrics like accuracy, precision, recall, and F1-score for classification, or RMSE and MAE for regression.","Supervised learning trains models on labeled data for classification (discrete labels) and regression (continuous values). Key algorithms include linear/logistic regression, decision trees, random forests, and SVMs. Train-validation-test splits and cross-validation prevent overfitting, while accuracy/F1 and RMSE/MAE measure performance."
+LEC-02,Database Normalization and Indexing,"Relational databases organize structured information into tables linked by primary and foreign keys. Database normalization systematically reduces data redundancy and prevents insertion, update, and deletion anomalies. First Normal Form (1NF) requires atomic column values with no repeating groups. Second Normal Form (2NF) removes partial dependencies on composite primary keys. Third Normal Form (3NF) eliminates transitive dependencies between non-key attributes. Indexes speed up SELECT queries by allowing the database engine to locate matching rows without scanning the entire table. B-Tree indexes efficiently support equality lookups, range queries, and sorted retrieval. However, every additional index consumes disk storage and adds overhead during INSERT, UPDATE, and DELETE operations. ACID transactions ensure atomicity, consistency, isolation, and durability during concurrent multi-user database access.","Normalization (1NF, 2NF, 3NF) reduces redundancy and anomalies in relational tables by enforcing atomic values and removing partial and transitive dependencies. B-Tree indexes accelerate queries at the cost of extra storage and write overhead, while ACID transactions protect concurrent data integrity."
+LEC-03,Deep Learning & Transformers (Long Lecture),"CS-301 Lecture 7: Deep Neural Networks and Transformer Architectures
+Page 1 of 4
+
+Introduction to Deep Learning
+Deep learning is a subfield of machine learning that learns hierarchical data representations through multi-layered neural networks.   Unlike traditional feature engineering, deep models automatically extract low-level edges, intermediate patterns, and high-level semantic features directly from raw inputs such as images, audio, and text. Training a deep neural network relies on forward propagation to compute predictions, a differentiable loss function to measure prediction error, and backpropagation paired with stochastic gradient descent to update network weights.
+
+Activation Functions and Optimization
+Non-linear activation functions enable neural networks to approximate complex functions rather than collapsing into a single linear transformation. The Rectified Linear Unit (ReLU) became widely adopted because it reduces vanishing gradients and accelerates convergence compared with sigmoid or hyperbolic tangent activations. Modern optimizers such as Adam and AdamW combine momentum with adaptive per-parameter learning rates, improving training stability on noisy mini-batches. Regularization methods including dropout, weight decay, batch normalization, and early stopping help prevent memorization of training noise and improve generalization on unseen test data.
+
+
+
+
+Page 2 of 4
+
+Sequence Modeling: From RNNs to Attention
+Early neural sequence models used Recurrent Neural Networks (RNNs) to process tokens one step at a time while maintaining a hidden state vector. However, vanilla RNNs suffer from vanishing and exploding gradients over long sequences, making it difficult to retain dependencies across distant words. Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) cells introduced gating mechanisms to selectively remember or forget past information. Despite these improvements, recurrent processing remains inherently sequential, which limits parallel training on modern GPUs and slows down experiments on very long documents.
+
+The Self-Attention Mechanism
+The Transformer architecture replaced recurrence entirely with multi-head self-attention, allowing every token in a sequence to directly attend to every other token in parallel. For each input token, the model computes Query, Key, and Value vectors through learned linear projections. Scaled dot-product attention calculates similarity weights between queries and keys, divides by the square root of the key dimension to stabilize gradients, applies softmax normalization, and computes a weighted sum of value vectors. Because self-attention itself is permutation-invariant, positional encodings are added to token embeddings so the network knows word order.
+
+
+
+
+Page 3 of 4
+
+Encoder-Decoder and Pretrained Language Models
+The original Transformer combines an encoder stack that builds contextual representations of the source text with a decoder stack that generates target tokens autoregressively using masked self-attention and cross-attention. Subsequent pretrained models specialized these components for different tasks. Encoder-only models such as BERT excel at classification, named entity recognition, and extractive question answering through bidirectional context modeling. Decoder-only models such as GPT specialize in open-ended text generation and instruction following. Encoder-decoder models such as BART and T5 are widely used for abstractive summarization and machine translation.
+
+Long-Document Summarization and Chunking Strategies
+Standard self-attention scales quadratically in memory and computation with sequence length, creating strict context-window limits when processing full textbooks or multi-page lecture packets. To summarize long academic documents reliably, practical systems divide the source text into sentence-aligned chunks with brief overlap so ideas are not cut in half. In a map-reduce summarization pipeline, each chunk is summarized independently to preserve key points across all sections, and the resulting chunk summaries are combined and deduplicated into a final structured outline.
+
+
+
+
+Page 4 of 4
+
+Evaluation, Factuality, and Responsible Use in Study Workflows
+Evaluating automatic summaries requires measuring both lexical overlap against reference notes using ROUGE metrics and human-centered qualities such as factual consistency, coverage, readability, and conciseness. Extractive summarization selects verbatim source sentences and therefore maintains high factual faithfulness, though transitions between selected sentences may feel abrupt. Abstractive neural models produce smoother phrasing but can occasionally hallucinate unsupported statistics or misstate technical definitions. Consequently, students should treat AI-generated study notes as structured reading aids and verify formulas, definitions, and empirical claims directly against the original lecture slides or peer-reviewed paper.","Deep neural networks learn hierarchical representations via backpropagation, non-linear activations like ReLU, adaptive optimizers such as AdamW, and regularization techniques to prevent overfitting. Transformers replace sequential RNNs with parallel multi-head self-attention and positional encodings, powering specialized BERT, GPT, and BART/T5 models. For long documents, sentence-aligned chunking with map-reduce summarization preserves coverage across sections, and outputs should be evaluated with ROUGE and human checks for factuality and readability."

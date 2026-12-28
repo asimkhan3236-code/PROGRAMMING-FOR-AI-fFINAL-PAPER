@@ -1,0 +1,32 @@
+CS-301 Lecture 7: Deep Neural Networks and Transformer Architectures
+Page 1 of 4
+
+Introduction to Deep Learning
+Deep learning is a subfield of machine learning that learns hierarchical data representations through multi-layered neural networks.   Unlike traditional feature engineering, deep models automatically extract low-level edges, intermediate patterns, and high-level semantic features directly from raw inputs such as images, audio, and text. Training a deep neural network relies on forward propagation to compute predictions, a differentiable loss function to measure prediction error, and backpropagation paired with stochastic gradient descent to update network weights.
+
+Activation Functions and Optimization
+Non-linear activation functions enable neural networks to approximate complex functions rather than collapsing into a single linear transformation. The Rectified Linear Unit (ReLU) became widely adopted because it reduces vanishing gradients and accelerates convergence compared with sigmoid or hyperbolic tangent activations. Modern optimizers such as Adam and AdamW combine momentum with adaptive per-parameter learning rates, improving training stability on noisy mini-batches. Regularization methods including dropout, weight decay, batch normalization, and early stopping help prevent memorization of training noise and improve generalization on unseen test data.
+
+
+Page 2 of 4
+
+Sequence Modeling: From RNNs to Attention
+Early neural sequence models used Recurrent Neural Networks (RNNs) to process tokens one step at a time while maintaining a hidden state vector. However, vanilla RNNs suffer from vanishing and exploding gradients over long sequences, making it difficult to retain dependencies across distant words. Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) cells introduced gating mechanisms to selectively remember or forget past information. Despite these improvements, recurrent processing remains inherently sequential, which limits parallel training on modern GPUs and slows down experiments on very long documents.
+
+The Self-Attention Mechanism
+The Transformer architecture replaced recurrence entirely with multi-head self-attention, allowing every token in a sequence to directly attend to every other token in parallel. For each input token, the model computes Query, Key, and Value vectors through learned linear projections. Scaled dot-product attention calculates similarity weights between queries and keys, divides by the square root of the key dimension to stabilize gradients, applies softmax normalization, and computes a weighted sum of value vectors. Because self-attention itself is permutation-invariant, positional encodings are added to token embeddings so the network knows word order.
+
+
+Page 3 of 4
+
+Encoder-Decoder and Pretrained Language Models
+The original Transformer combines an encoder stack that builds contextual representations of the source text with a decoder stack that generates target tokens autoregressively using masked self-attention and cross-attention. Subsequent pretrained models specialized these components for different tasks. Encoder-only models such as BERT excel at classification, named entity recognition, and extractive question answering through bidirectional context modeling. Decoder-only models such as GPT specialize in open-ended text generation and instruction following. Encoder-decoder models such as BART and T5 are widely used for abstractive summarization and machine translation.
+
+Long-Document Summarization and Chunking Strategies
+Standard self-attention scales quadratically in memory and computation with sequence length, creating strict context-window limits when processing full textbooks or multi-page lecture packets. To summarize long academic documents reliably, practical systems divide the source text into sentence-aligned chunks with brief overlap so ideas are not cut in half. In a map-reduce summarization pipeline, each chunk is summarized independently to preserve key points across all sections, and the resulting chunk summaries are combined and deduplicated into a final structured outline.
+
+
+Page 4 of 4
+
+Evaluation, Factuality, and Responsible Use in Study Workflows
+Evaluating automatic summaries requires measuring both lexical overlap against reference notes using ROUGE metrics and human-centered qualities such as factual consistency, coverage, readability, and conciseness. Extractive summarization selects verbatim source sentences and therefore maintains high factual faithfulness, though transitions between selected sentences may feel abrupt. Abstractive neural models produce smoother phrasing but can occasionally hallucinate unsupported statistics or misstate technical definitions. Consequently, students should treat AI-generated study notes as structured reading aids and verify formulas, definitions, and empirical claims directly against the original lecture slides or peer-reviewed paper.

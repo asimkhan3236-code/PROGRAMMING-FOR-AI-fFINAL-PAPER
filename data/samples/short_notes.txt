@@ -1,0 +1,8 @@
+Machine Learning Fundamentals - Supervised Learning Notes
+
+Supervised learning trains predictive models using labeled input-output pairs.
+In classification tasks, the algorithm predicts discrete categories such as spam detection or medical diagnosis.
+In regression tasks, the model predicts continuous numerical values such as housing prices or temperature forecasts.
+Common supervised algorithms include linear regression, logistic regression, decision trees, random forests, and support vector machines.
+To prevent overfitting, practitioners split data into training, validation, and test sets and apply cross-validation.
+Model performance is evaluated using metrics like accuracy, precision, recall, and F1-score for classification, or RMSE and MAE for regression.
