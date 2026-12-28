@@ -1,9 +1,17 @@
 """
 AI Notes Summarizer - Clean Web Workspace (Part 2 & Part 3)
-Run with: streamlit run app.py
+Run with: streamlit run app.py  (or run directly with python3 app.py)
 """
 
+import subprocess
+import sys
+
 import streamlit as st
+from streamlit import runtime
+
+if __name__ == "__main__" and not runtime.exists():
+    raise SystemExit(subprocess.call([sys.executable, "-m", "streamlit", "run", __file__]))
+
 from summarizer_core import (
     LIMITATIONS_NOTICE,
     delete_user_summary,
